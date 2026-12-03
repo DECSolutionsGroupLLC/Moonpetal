@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'link_launcher.dart';
+import 'logo.dart';
 import 'theme.dart';
 
 /// The public repository, in plain view for anyone who wants to inspect the
@@ -31,6 +32,17 @@ class AboutView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: MoonpetalColors.logoBackdrop,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Center(
+                  child: MoonpetalLogo(key: Key('aboutLogo')),
+                ),
+              ),
+              const SizedBox(height: 24),
               Text(
                 'Your data stays with you',
                 style: theme.textTheme.titleLarge?.copyWith(

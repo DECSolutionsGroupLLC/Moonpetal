@@ -9,6 +9,7 @@ import 'fertility.dart';
 import 'insights.dart';
 import 'insights_view.dart';
 import 'link_launcher.dart';
+import 'logo.dart';
 import 'log_entries.dart';
 import 'phases.dart';
 import 'periods.dart';
@@ -1459,12 +1460,8 @@ class _FirstRunEmptyState extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 44,
-          backgroundColor: MoonpetalColors.softPink,
-          child: const Icon(
-            Icons.local_florist,
-            size: 40,
-            color: MoonpetalColors.deepPink,
-          ),
+          backgroundColor: MoonpetalColors.logoBackdrop,
+          child: const MoonpetalLogo(key: Key('homeLogo')),
         ),
         const SizedBox(height: 24),
         Text(

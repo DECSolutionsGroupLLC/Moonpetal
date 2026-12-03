@@ -11,6 +11,7 @@ import 'src/link_launcher.dart';
 import 'src/log_entries.dart';
 import 'src/native_backup_gateway.dart';
 import 'src/native_link_launcher.dart';
+import 'src/opening_animation.dart';
 import 'src/periods.dart';
 import 'src/phases.dart';
 import 'src/phone_viewport.dart';
@@ -60,11 +61,17 @@ class MoonpetalApp extends StatefulWidget {
 
 class _MoonpetalAppState extends State<MoonpetalApp> {
   Map<String, Object?>? _document;
+  bool _openingFinished = false;
 
   @override
   void initState() {
     super.initState();
     _load();
+  }
+
+  void _finishOpening() {
+    if (!mounted) return;
+    setState(() => _openingFinished = true);
   }
 
   Future<void> _load() async {
@@ -283,55 +290,59 @@ class _MoonpetalAppState extends State<MoonpetalApp> {
       debugShowCheckedModeBanner: false,
       theme: moonpetalTheme,
       home: PhoneViewport(
-        child: document == null
-            ? const Scaffold(body: Center(child: CircularProgressIndicator()))
-            : HomeView(
-                today: widget.clock.now(),
-                hasLogEntries: document.hasLogEntries,
-                periodDays: document.periodDays,
-                flowDays: document.flowDays,
-                periods: document.periods,
-                cycleHistory: document.cycleHistory,
-                nextPeriodEstimate: nextPeriodEstimate,
-                phaseEstimates: phaseEstimates,
-                fertilityViewEnabled: document.fertilityViewEnabled,
-                fertilityEstimate: fertilityEstimate,
-                onToggleFertilityView: _toggleFertilityView,
-                onExportBackup: _exportBackup,
-                onRestoreBackup: _restoreBackup,
-                reminderSettings: document.reminderSettings,
-                notificationsAvailable: widget.notificationsAvailable,
-                linkLauncher: widget.linkLauncher,
-                onUpdateReminderSettings: _setReminderSettings,
-                insights: patternInsights,
-                todayFlowLevel: document.flowLevelFor(widget.clock.now()),
-                symptomNames: document.availableSymptomNames,
-                todaySymptoms: document.symptomsFor(widget.clock.now()),
-                symptomDays: document.symptomDays,
-                todayNote: document.noteFor(widget.clock.now()),
-                noteDays: document.noteDays,
-                tagNames: document.tagNames,
-                todayTags: document.tagsFor(widget.clock.now()),
-                tagDays: document.tagDays,
-                onLogPeriodDay: _logPeriodDay,
-                onSetPeriodStart: _recordPeriodDay,
-                onRemovePeriodDay: _removePeriodDay,
-                onDeleteEntry: _deleteEntry,
-                onSetFlowLevel: _setFlowLevel,
-                onCorrectFlowLevel: _recordFlowLevel,
-                onAddCustomSymptom: _addCustomSymptom,
-                onToggleSymptom: _toggleSymptom,
-                onSetSymptomValue: _setSymptomValue,
-                onRemoveSymptom: _removeSymptom,
-                onAddTagName: _addTagName,
-                onToggleTag: _toggleTag,
-                onRemoveTag: _removeTag,
-                onCorrectTag: _correctTag,
-                onSaveNote: _saveNote,
-                onCorrectNote: _saveNoteFor,
-                onEndPeriod: _endPeriod,
-                editHistoryForDay: document.editHistoryForDay,
-              ),
+        child: !_openingFinished
+            ? OpeningAnimation(onFinished: _finishOpening)
+            : document == null
+                ? const Scaffold(
+                    body: Center(child: CircularProgressIndicator()),
+                  )
+                : HomeView(
+                    today: widget.clock.now(),
+                    hasLogEntries: document.hasLogEntries,
+                    periodDays: document.periodDays,
+                    flowDays: document.flowDays,
+                    periods: document.periods,
+                    cycleHistory: document.cycleHistory,
+                    nextPeriodEstimate: nextPeriodEstimate,
+                    phaseEstimates: phaseEstimates,
+                    fertilityViewEnabled: document.fertilityViewEnabled,
+                    fertilityEstimate: fertilityEstimate,
+                    onToggleFertilityView: _toggleFertilityView,
+                    onExportBackup: _exportBackup,
+                    onRestoreBackup: _restoreBackup,
+                    reminderSettings: document.reminderSettings,
+                    notificationsAvailable: widget.notificationsAvailable,
+                    linkLauncher: widget.linkLauncher,
+                    onUpdateReminderSettings: _setReminderSettings,
+                    insights: patternInsights,
+                    todayFlowLevel: document.flowLevelFor(widget.clock.now()),
+                    symptomNames: document.availableSymptomNames,
+                    todaySymptoms: document.symptomsFor(widget.clock.now()),
+                    symptomDays: document.symptomDays,
+                    todayNote: document.noteFor(widget.clock.now()),
+                    noteDays: document.noteDays,
+                    tagNames: document.tagNames,
+                    todayTags: document.tagsFor(widget.clock.now()),
+                    tagDays: document.tagDays,
+                    onLogPeriodDay: _logPeriodDay,
+                    onSetPeriodStart: _recordPeriodDay,
+                    onRemovePeriodDay: _removePeriodDay,
+                    onDeleteEntry: _deleteEntry,
+                    onSetFlowLevel: _setFlowLevel,
+                    onCorrectFlowLevel: _recordFlowLevel,
+                    onAddCustomSymptom: _addCustomSymptom,
+                    onToggleSymptom: _toggleSymptom,
+                    onSetSymptomValue: _setSymptomValue,
+                    onRemoveSymptom: _removeSymptom,
+                    onAddTagName: _addTagName,
+                    onToggleTag: _toggleTag,
+                    onRemoveTag: _removeTag,
+                    onCorrectTag: _correctTag,
+                    onSaveNote: _saveNote,
+                    onCorrectNote: _saveNoteFor,
+                    onEndPeriod: _endPeriod,
+                    editHistoryForDay: document.editHistoryForDay,
+                  ),
       ),
     );
   }

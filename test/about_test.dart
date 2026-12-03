@@ -81,7 +81,12 @@ void main() {
       await tester.tap(find.byKey(const Key('aboutButton')));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(const Key('aboutRepositoryLink')));
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('aboutRepositoryLink')),
+        100,
+      );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('aboutRepositoryLink')));
       await tester.pumpAndSettle();
 
       expect(launcher.opened.single.toString(), equals(repositoryUrl));
